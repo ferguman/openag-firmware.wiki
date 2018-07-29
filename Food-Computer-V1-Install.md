@@ -8,7 +8,7 @@ It is assumed that you have Food Computer wired as per the [Food Computer V1 Wir
 
 - Install the [Arudino Mega 2560 Firmware](https://github.com/ferguman/openag-firmware). Instructions for doing this can be found at [Barebones Mega 2560 Install](http://ferguman.blogspot.com/2018/01/openag-firmware-bare-mega-3560-install.html)
 
-- Logon to your Raspberry Pi and run the following commands:
+- Logon to your Raspberry Pi and update the module file to be the copy that works with the Version 1 Food Computer:
    - ```cd ~/openag-firmware```
    - ```cp ./module_files/fcv1_modules.cpp ./src/openag_modules.cpp```
 
