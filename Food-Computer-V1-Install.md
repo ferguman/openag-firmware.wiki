@@ -9,4 +9,13 @@ It is assumed that you have Food Computer wired as per the [Food Computer V1 Wir
 - Install the [Arudino Mega 2560 Firmware](https://github.com/ferguman/openag-firmware). Instructions for doing this can be found at [Barebones Mega 2560 Install](http://ferguman.blogspot.com/2018/01/openag-firmware-bare-mega-3560-install.html)
 
 - Logon to your Raspberry Pi and run the following commands:
-   - ```cd ~```
+   - ```cd ~/openag-firmware```
+   - cp ./module_files/fcv1_modules.cpp ./src/openag_modules.cpp
+
+- Burn new firmware that contains the new module file
+   - ```cd ~/openag-firmware```
+   - ``` pio run -t upload```
+
+# Explore and Test
+
+At this point you have a Food Computer V1 running firmware on the Arduino capable of driving all the actuators and reading all the sensors. The design vision of the Food Computer assumes that you now will install software on the Raspberry PI that will be capable of communicating with the Arduino (via the USB port on the Arduino) and this software will then operate the food computer to allow it to grow plants and communicate with users.
