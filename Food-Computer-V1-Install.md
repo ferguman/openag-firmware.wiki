@@ -7,3 +7,5 @@ It is assumed that you have Food Computer wired as per the [Food Computer V1 Wir
 # Install Firmware
 
 - Install the [Arudino Mega 2560 Firmware](https://github.com/ferguman/openag-firmware). Instructions for doing this can be found at [Barebones Mega 2560 Install](http://ferguman.blogspot.com/2018/01/openag-firmware-bare-mega-3560-install.html)
+
+- ```cd ~```
