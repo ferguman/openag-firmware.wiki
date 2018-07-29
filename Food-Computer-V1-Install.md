@@ -2,7 +2,7 @@ WARNING - THIS STUFF IS NOT READY YET. DON'T USE!!!! POST A MESSAGE ON THE [OPEN
 
 # Introduction
 
-Installation procudure for Arduino firmware that is compatible with the[OpenAg Food Computer Version 1](https://wiki.openag.media.mit.edu/food_computer_1).
+Installation procudure for Arduino firmware that is compatible with the [OpenAg Food Computer Version 1](https://wiki.openag.media.mit.edu/food_computer_1).
 
 # Prerequisite
 
