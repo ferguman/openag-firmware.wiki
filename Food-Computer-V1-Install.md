@@ -10,7 +10,7 @@ It is assumed that you have Food Computer wired as per the [Food Computer V1 Wir
 
 - Logon to your Raspberry Pi and run the following commands:
    - ```cd ~/openag-firmware```
-   - cp ./module_files/fcv1_modules.cpp ./src/openag_modules.cpp
+   - ```cp ./module_files/fcv1_modules.cpp ./src/openag_modules.cpp```
 
 - Burn new firmware that contains the new module file
    - ```cd ~/openag-firmware```
