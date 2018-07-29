@@ -22,4 +22,6 @@ It is assumed that you have Food Computer wired as per the [Food Computer V1 Wir
 
 At this point you have a Food Computer V1 running firmware on the Arduino capable of driving all the actuators and reading all the sensors. The design vision of the Food Computer assumes that you now will install software on the Raspberry PI that will be capable of communicating with the Arduino (via the USB port on the Arduino) and this software will then operate the food computer to allow it to grow plants and communicate with users. 
 
+The [fopd](https://github.com/ferguman/fopd) code is intended for just such use.
+
 
