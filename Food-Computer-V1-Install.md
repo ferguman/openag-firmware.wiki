@@ -2,6 +2,8 @@ WARNING - THIS STUFF IS NOT READY YET. DON'T USE!!!! POST A MESSAGE ON THE [OPEN
 
 # Introduction
 
+Installation procudure for Arduino firmware that is compatible with the[OpenAg Food Computer Version 1](https://wiki.openag.media.mit.edu/food_computer_1).
+
 # Prerequisite
 
 It is assumed that you have Food Computer wired as per the [Food Computer V1 Wiring Diagram](https://github.com/OpenAgInitiative/gro-hardware/blob/master/ElectronicsSchematicLarge.pdf)
