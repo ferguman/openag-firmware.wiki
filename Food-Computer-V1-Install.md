@@ -1,3 +1,5 @@
+WARNING - THIS STUFF IS NOT READY YET. DON'T USE!!!! POST A MESSAGE ON THE [OPEN AG FORUM](https://forum.openag.media.mit.edu/) IF YOU HAVE AN INTEREST IN USING THIS STUFF.
+
 # Introduction
 
 # Prerequisite
