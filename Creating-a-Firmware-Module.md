@@ -20,7 +20,6 @@ class Module {
     virtual uint8_t begin() = 0;
     virtual uint8_t update() = 0;
     virtual void print_readings_as_csv() = 0;
-    //- void print_readings_as_csv();
 
     uint8_t status_level;
     String status_msg;
@@ -34,3 +33,43 @@ class Module {
     int common_cmd(int args);
 };
 ```
+
+Your implementation merely needs to supply implementations of the virtual public methods. The following sections demonstrate this process by virtue of implementing the Ph sensor from the Food Computer V1 BOM.
+
+# DFRobot Sensor
+The PH Sensor can be found on the [[Food Computer Version 1 BOM|https://github.com/OpenAgInitiative/gro-hardware/blob/master/BOM.xlsx]].  It is (erh was) a [[DFRobot Part|https://www.dfrobot.com/product-1025.html#.Vg60SBNViko]].
+
+The DFRobot product consists of the PH probe with attached BNC cable, a electronic board, and a 3 pin Arduino type connector cable.
+
+# Create the Sensor Module
+
+## Create a Sub-dir in ./lib
+It is assumed you have cloned the openag-firmware GIT repository and are working on your computer where the clone has been installed.
+   - ```cd ~/openag-firmware/lib/ 
+   - ```mkdir dfrobot_py``` 
+   - ```cd ./dfrobot_py
+
+## Create Your .h File
+   - ```cp ../openag
+   - ```cp ../openag_firmware_module/openag_module.h ph.h```
+   - Edit the ph.h file to look like the code below. We will add private function declarations to this file later on as we discover what we need.
+```
+//- class Module {
+class SensorPh : public Module {
+
+  public:
+    SensorPh();
+    uint8_t begin();
+    uint8_t update();
+    void print_readings_as_csv();
+    int cmd(int args);
+    float get_ph();
+
+//  private:
+
+};
+```
+
+
+
+
