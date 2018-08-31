@@ -1,3 +1,5 @@
+WARNING - THIS STUFF IS IN DRAFT STATUS. DO NOT USE.
+
 # Introduction
 This page details how to write a c++ module that is compatible with the openag Ardiuno firmware.
 
@@ -43,16 +45,16 @@ The DFRobot product consists of the PH probe with attached BNC cable, a electron
 
 # Create the Sensor Module
 
-## Create a Sub-dir in ./lib
+## Create a Sub-dir in the lib directory
 It is assumed you have cloned the openag-firmware GIT repository and are working on your computer where the clone has been installed.
-   - ```cd ~/openag-firmware/lib/ 
-   - ```mkdir dfrobot_py``` 
-   - ```cd ./dfrobot_py
+- ```cd ~/openag-firmware/lib/ ```
+- ```mkdir dfrobot_py``` 
+- ```cd ./dfrobot_py```
 
 ## Create Your .h File
-   - ```cp ../openag
-   - ```cp ../openag_firmware_module/openag_module.h ph.h```
-   - Edit the ph.h file to look like the code below. We will add private function declarations to this file later on as we discover what we need.
+- ```cp ../openag```
+- ```cp ../openag_firmware_module/openag_module.h ph.h```
+- Edit the ph.h file to look like the code below. We will add private function declarations to this file later on as we discover what we need.
 ```
 //- class Module {
 class SensorPh : public Module {
@@ -69,6 +71,37 @@ class SensorPh : public Module {
 
 };
 ```
+## create your C++ file
+- We will start with the c++ file as used in the version 1 food computer firmware and then modify it to suit our needs.
+- Copy the code from this [[file|https://github.com/OpenAgInitiative/gro-microcontroller/blob/master/src/sensor_vernier_ph.cpp]] to a new file named ph.cpp.
+- Now edit the file to look like the one below.  Drop down beneath the code to see my comments on the final code.
+``` TBD - put the code here.```
+   - TBD put your comments on the above code here.
+
+## Update the firmware to recognize the new Module
+- ```cd ~/openag-firmware```
+- ```pio run``` - make sure you can compile the new module code without errors. Do not proceed until pio can compile your code without errors.
+
+- Follow the guide at TBD to update your firmware to recognize the new Module.
+- ```cd ~openag-firmware```
+- ```pio run```` - make sure you can compile without errors after making your changes to openag_modules.cpp
+
+## Test the new module using the serial monitor
+- ``` cd ~openag-firmware```
+- ```pio run -t upload``` - this will burn the compiled code into the Arduino's flash memory.
+- ```pio device monitor --baud 115200 --echo``` - open a serial monitor on your Arduino.
+   - (show_mods) - you should see your new sensor in the list. In my case I named it "ph".
+   - (c 'ph 'begin) - start the module.
+   - (c 'ph 'update) - tell the sensor to take a reading
+   - (c 'ph 'read) - Display the last reading.
+
+## Calibrate the Ph Probe
+   - Put the probe in the first solution. In my case it was a Ph 4 reference solution.
+   - Take 3 readings -> 5.11, 5.11, 5.11.
+   - Put the probe in the 2nd solution. In my case it was a Ph 10 reference solution.
+   - Take 3 readings -> 
+
+
 
 
 
