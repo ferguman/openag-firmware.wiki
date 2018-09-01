@@ -97,9 +97,11 @@ class SensorPh : public Module {
 
 ## Calibrate the Ph Probe
    - Put the probe in the first solution. In my case it was a Ph 4 reference solution.
-   - Take 3 readings -> 5.11, 5.11, 5.11.
-   - Put the probe in the 2nd solution. In my case it was a Ph 10 reference solution.
    - Take 3 readings -> 
+   - Put the probe in the 2nd solution. In my case it was a Ph 10 reference solution.
+   - Take 3 readings -> 10.83, 10.73, 10.80
+   - Put the probe in the 3rd solution.  In my case it was Ph 7 reference solution. Wait 
+   - Take 3 readings -> 7.98, 7.98, 7.96
 
 
 
