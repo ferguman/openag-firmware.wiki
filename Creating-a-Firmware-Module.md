@@ -96,12 +96,15 @@ class SensorPh : public Module {
    - (c 'ph 'read) - Display the last reading.
 
 ## Calibrate the Ph Probe
+### Take readings in 3 reference solutions
    - Put the probe in the first solution. In my case it was a Ph 4 reference solution.
-   - Take 3 readings -> 
+   - Take 3 readings -> 5.74, 5.76, 5.86
    - Put the probe in the 2nd solution. In my case it was a Ph 10 reference solution.
    - Take 3 readings -> 10.83, 10.73, 10.80
    - Put the probe in the 3rd solution.  In my case it was Ph 7 reference solution. Wait 
    - Take 3 readings -> 7.98, 7.98, 7.96
+
+### Calculate linear regression values
 
 
 
