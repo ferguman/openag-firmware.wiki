@@ -134,7 +134,7 @@ int SensorPh::cmd(int args) {
 ```
 The Module code copied above is a skeleton version.  It doesn't include robust error checking or functionality although with this probe I'm not sure how much one can add in the way of error checking.
 - The begin function does not need to do anything in order to initialize the Ph probe.  With other sensors one may need to put initiation functions here such as sending a reset command via an i2c bus.
-- The update functions purpose is to take a reading from the sensor. This probe has an analog output.  The code reads the analog output (which is a 10 bit ADC reading as an integer), converts it to a voltage value and then applies a linear regression to it.
+- The update function's purpose is to take a reading from the sensor. This probe has an analog output.  The code reads the analog output (which is a 10 bit ADC reading as an integer), converts it to a voltage value and then applies a linear regression to it.
 - One command is implemented in the "cmd" function: 'read'
 
 ## Update the firmware to recognize the new Module
@@ -165,7 +165,7 @@ The Module code copied above is a skeleton version.  It doesn't include robust e
 ### Calculate linear regression values
 I decided to use the average of my test values (see above) to calculate a two point linear regression for the 4 and 7 Ph test solutions.  
 - Goto a linear regression calculator website.  I used [[Graphpad.com|https://www.graphpad.com/quickcalcs/linear1/]].
-- Calculate Your New Slope and Gain.
+- Calculate Your New Slope and Offset.
    - For your X values calculate the input voltage that resulted in the reading that your Arduino calculated.  This is in essence reversing the calculation in the code.  The code calculation is:\
 ```ph_ = ph_calibration_offset_ + (((float)analogRead(pin_)* (5.0/1024.0)) * ph_calibration_coefficient_);```\
 So to calculate the original analog voltage use this formula:\
