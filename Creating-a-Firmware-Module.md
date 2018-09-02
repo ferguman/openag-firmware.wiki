@@ -46,8 +46,8 @@ The DFRobot product consists of the PH probe with attached BNC cable, a electron
 ## Create a Sub-dir in the lib directory
 It is assumed you have cloned the openag-firmware GIT repository and are working on your computer where the clone has been installed.
 - ```cd ~/openag-firmware/lib/ ```
-- ```mkdir dfrobot_py``` 
-- ```cd ./dfrobot_py```
+- ```mkdir dfrobot_ph``` 
+- ```cd ./dfrobot_ph```
 
 ## Create Your .h File
 - ```vim ph.h```
