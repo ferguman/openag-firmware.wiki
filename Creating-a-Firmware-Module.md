@@ -156,7 +156,7 @@ The Module code copied above is a skeleton version.  It doesn't include robust e
 ## Calibrate the Ph Probe
 ### Take readings in 3 reference solutions
    - Put the probe in the first solution. In my case it was a Ph 4 reference solution.
-   - Take 3 readings -> 5.61, 5.59, 5.59
+   - Take 3 readings -> 5.59, 5.59, 5.59
    - Put the probe in the 2nd solution. In my case it was a Ph 10 reference solution.
    - Take 3 readings -> 10.83, 10.73, 10.80
    - Put the probe in the 3rd solution.  In my case it was Ph 7 reference solution. Wait 
@@ -175,7 +175,8 @@ v_original = ((ph_ - ph_calibration_offset_)/ph_calibration_coefficient_)\
 [[images/lg_result.jpeg]]
 - Update the values for ```ph_calibration_offset_``` and ```ph_calibration_coefficient_``` in the code using the Y-Intercept and Slope values calculated by the web based calculator.
 - Update your firmware and take a reading in your Ph 4 test solution:
-```(c 'ph 'update)
+```
+(c 'ph 'update)
 Module response: OK
 OK
 (c 'ph 'read)
