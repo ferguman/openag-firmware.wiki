@@ -1,7 +1,5 @@
-WARNING - THIS STUFF IS IN DRAFT STATUS. DO NOT USE.
-
 # Introduction
-This page details how to write a c++ module that is compatible with the openag Ardiuno firmware.
+This page details how to write a c++ module that is compatible with the openag-firmware Arduino code.
 
 # Module Structure 
 
@@ -36,10 +34,10 @@ class Module {
 };
 ```
 
-Your implementation merely needs to supply implementations of the virtual public methods. The following sections demonstrate this process by virtue of implementing the Ph sensor from the Food Computer V1 BOM.
+Your implementation needs to supply implementations of the virtual public methods in Module. Your implementation also contains the sensor (or actuator) specific code that is required to operator your sensor (or actuator). The following sections demonstrate this process by virtue of implementing the Ph sensor from the Food Computer V1 BOM.
 
 # DFRobot Sensor
-The PH Sensor can be found on the [[Food Computer Version 1 BOM|https://github.com/OpenAgInitiative/gro-hardware/blob/master/BOM.xlsx]].  It is (erh was) a [[DFRobot Part|https://www.dfrobot.com/product-1025.html#.Vg60SBNViko]].
+The PH Sensor can be found on the [[Food Computer Version 1 BOM|https://github.com/OpenAgInitiative/gro-hardware/blob/master/BOM.xlsx]].  It is a [[DFRobot Part|https://www.dfrobot.com/product-1025.html#.Vg60SBNViko]].
 
 The DFRobot product consists of the PH probe with attached BNC cable, a electronic board, and a 3 pin Arduino type connector cable.
 
@@ -52,37 +50,94 @@ It is assumed you have cloned the openag-firmware GIT repository and are working
 - ```cd ./dfrobot_py```
 
 ## Create Your .h File
-- ```cp ../openag```
-- ```cp ../openag_firmware_module/openag_module.h ph.h```
-- Edit the ph.h file to look like the code below. We will add private function declarations to this file later on as we discover what we need.
+- ```vim ph.h```
+- Edit the ph.h file to look like the code below.
 ```
-//- class Module {
+#ifndef DFROBOT_PH 
+#define DFROBOT_PH
+
+#if (ARDUINO >= 100)
+ #include "Arduino.h"
+#else
+ #include "WProgram.h"
+#endif
+
+#include <openag_module.h>
+
 class SensorPh : public Module {
 
   public:
-    SensorPh();
+    SensorPh(int analog_pin);
     uint8_t begin();
     uint8_t update();
     void print_readings_as_csv();
     int cmd(int args);
     float get_ph();
 
-//  private:
-
+  private:
+    int pin_;
+    float ph_;
+    float ph_calibration_offset_ = -3.036; 
+    float ph_calibration_coefficient_ = 4.406;
 };
+
+#endif
 ```
 ## create your C++ file
-- We will start with the c++ file as used in the version 1 food computer firmware and then modify it to suit our needs.
-- Copy the code from this [[file|https://github.com/OpenAgInitiative/gro-microcontroller/blob/master/src/sensor_vernier_ph.cpp]] to a new file named ph.cpp.
+- vim ph.cpp.
 - Now edit the file to look like the one below.  Drop down beneath the code to see my comments on the final code.
-``` TBD - put the code here.```
+``` 
+#include "ph.h"
+
+SensorPh::SensorPh(int pin) {
+
+   // Set the analong input pin that will be used to read the Ph.
+   pin_ = pin;
+
+}
+
+uint8_t SensorPh::begin() {
+
+    //Nothing to be done.
+    status_level = OK;
+    return status_level;
+}
+
+// Calibration adjustments are provided to allow interpretation of the ph_ readings as points on a line.
+uint8_t SensorPh::update() {
+
+	ph_ = ph_calibration_offset_ + (((float)analogRead(pin_)* (5.0/1024.0)) * ph_calibration_coefficient_);
+
+    status_level = OK;
+    return status_level; 
+}
+
+float SensorPh::get_ph() {
+    return ph_;
+}
+
+void SensorPh::print_readings_as_csv() {
+    Serial.print(ph_);
+}
+
+int SensorPh::cmd(int args) {
+
+   char read_cmd[] = "read";
+
+   if (this->is_cmd(args, read_cmd)) {
+      Serial.print(F("Ph: ")); Serial.println(ph_);
+      return make_int(status_level);
+   }
+
+   return Module::common_cmd(args);
+}
+```
    - TBD put your comments on the above code here.
 
 ## Update the firmware to recognize the new Module
 - ```cd ~/openag-firmware```
 - ```pio run``` - make sure you can compile the new module code without errors. Do not proceed until pio can compile your code without errors.
-
-- Follow the guide at TBD to update your firmware to recognize the new Module.
+- Follow the guide at [[How to Add a Module|https://www.blogger.com/blogger.g?blogID=6530770708795749324#editor/target=post;postID=5974128955081609524;onPublishedMenu=allposts;onClosedMenu=allposts;postNum=12;src=postname]] to update your firmware to recognize the new Module.
 - ```cd ~openag-firmware```
 - ```pio run```` - make sure you can compile without errors after making your changes to openag_modules.cpp
 
