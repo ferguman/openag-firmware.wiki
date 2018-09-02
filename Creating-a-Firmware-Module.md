@@ -112,7 +112,7 @@ class SensorPh : public Module {
 So to calculate the original analog voltage use this formula:\
 v_original = ((ph_ - ph_calibration_offset_)/ph_calibration_coefficient_)
   - Here is my calculation:\
-[[images/lg_input.jpep]]\
+[[images/lg_input.jpeg]]\
 [[images/lg_result.jpeg]]
 
 
