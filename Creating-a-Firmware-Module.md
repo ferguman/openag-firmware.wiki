@@ -98,13 +98,23 @@ class SensorPh : public Module {
 ## Calibrate the Ph Probe
 ### Take readings in 3 reference solutions
    - Put the probe in the first solution. In my case it was a Ph 4 reference solution.
-   - Take 3 readings -> 5.74, 5.76, 5.86
+   - Take 3 readings -> 5.61, 5.59, 5.59
    - Put the probe in the 2nd solution. In my case it was a Ph 10 reference solution.
    - Take 3 readings -> 10.83, 10.73, 10.80
    - Put the probe in the 3rd solution.  In my case it was Ph 7 reference solution. Wait 
    - Take 3 readings -> 7.98, 7.98, 7.96
 
 ### Calculate linear regression values
+- Goto a website linear regression calculator.  I used [[Graphpad.com|https://www.graphpad.com/quickcalcs/linear1/]].
+- Enter your data.
+   - For your X values calculate the input voltage that resulted in the reading that your Arduino calculated.  This is in essence reversing the calculation in the code.  The code calculation is:\ 
+```ph_ = ph_calibration_offset_ + (((float)analogRead(pin_)* (5.0/1024.0)) * ph_calibration_coefficient_);```\
+So to calculate the original analog voltage use this formula:\
+v_original = ((ph_ - ph_calibration_offset_)/ph_calibration_coefficient_)
+  - Here is my calculation:\
+
+
+
 
 
 
