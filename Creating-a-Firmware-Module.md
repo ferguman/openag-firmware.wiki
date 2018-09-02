@@ -163,15 +163,26 @@ The Module code copied above is a skeleton version.  It doesn't include robust e
    - Take 3 readings -> 7.98, 7.98, 7.96
 
 ### Calculate linear regression values
-- Goto a website linear regression calculator.  I used [[Graphpad.com|https://www.graphpad.com/quickcalcs/linear1/]].
-- Enter your data.
-   - For your X values calculate the input voltage that resulted in the reading that your Arduino calculated.  This is in essence reversing the calculation in the code.  The code calculation is:\ 
+I decided to use the average of my test values (see above) to calculate a two point linear regression for the 4 and 7 Ph test solutions.  
+- Goto a linear regression calculator website.  I used [[Graphpad.com|https://www.graphpad.com/quickcalcs/linear1/]].
+- Calculate Your New Slope and Gain.
+   - For your X values calculate the input voltage that resulted in the reading that your Arduino calculated.  This is in essence reversing the calculation in the code.  The code calculation is:\
 ```ph_ = ph_calibration_offset_ + (((float)analogRead(pin_)* (5.0/1024.0)) * ph_calibration_coefficient_);```\
 So to calculate the original analog voltage use this formula:\
-v_original = ((ph_ - ph_calibration_offset_)/ph_calibration_coefficient_)
+v_original = ((ph_ - ph_calibration_offset_)/ph_calibration_coefficient_)\
   - Here is my calculation:\
 [[images/lg_input.jpeg]]\
 [[images/lg_result.jpeg]]
+- Update the values for ```ph_calibration_offset_``` and ```ph_calibration_coefficient_``` in the code using the Y-Intercept and Slope values calculated by the web based calculator.
+- Update your firmware and take a reading in your Ph 4 test solution:
+```(c 'ph 'update)
+Module response: OK
+OK
+(c 'ph 'read)
+Ph: 4.00
+Module response: OK
+```
+
 
 
 
