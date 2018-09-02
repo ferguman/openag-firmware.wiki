@@ -132,12 +132,15 @@ int SensorPh::cmd(int args) {
    return Module::common_cmd(args);
 }
 ```
-   - TBD put your comments on the above code here.
+The Module code copied above is a skeleton version.  It doesn't include robust error checking or functionality although with this probe I'm not sure how much one can add in the way of error checking.
+- The begin function does not need to do anything in order to initialize the Ph probe.  With other sensors one may need to put initiation functions here such as sending a reset command via an i2c bus.
+- The update functions purpose is to take a reading from the sensor. This probe has an analog output.  The code reads the analog output (which is a 10 bit ADC reading as an integer), converts it to a voltage value and then applies a linear regression to it.
+- One command is implemented in the "cmd" function: 'read'
 
 ## Update the firmware to recognize the new Module
 - ```cd ~/openag-firmware```
 - ```pio run``` - make sure you can compile the new module code without errors. Do not proceed until pio can compile your code without errors.
-- Follow the guide at [[How to Add a Module|https://www.blogger.com/blogger.g?blogID=6530770708795749324#editor/target=post;postID=5974128955081609524;onPublishedMenu=allposts;onClosedMenu=allposts;postNum=12;src=postname]] to update your firmware to recognize the new Module.
+- Follow the guide at [[Change OpenAg Sensors or Actuators|http://ferguman.blogspot.com/2018/02/change-sensors-or-actuators-used-by.html]] to update your firmware to recognize the new Module.
 - ```cd ~openag-firmware```
 - ```pio run```` - make sure you can compile without errors after making your changes to openag_modules.cpp
 
