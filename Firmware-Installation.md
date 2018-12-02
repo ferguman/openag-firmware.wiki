@@ -27,7 +27,32 @@ Install [PlatformIO Core](http://platformio.org/). Refer to the installation ins
 
 # Hook up the Arduino 
 You'll need a USB connector that has a Type-A connector on one end and a Type-B connector on the other end.
-![USB Connector Picture](https://github.com/ferguman/openag-firmware/blob/master/docs/usb.jpg)
+
+![USB Type A to Type B Cable](https://github.com/ferguman/openag-firmware/blob/master/docs/usb.jpg)
+
+Connect the Arduino to the Raspberry Pi using a cable similar to that pictured above.  Note: The Mega 2560 Arduino has a USB connector and a power connector. For applications requiring little power one can power the Arduino via the USB cable with no need to attach a power source to the Arduino power connector.
+
+# Flash the Arduino
+
+```pio run -t upload``` - This command will compile the code and then flash the Arduino.
+
+# Open a Serial Monitor
+At this point the Arduino is listening for commands on its serial port.  Use PlatformIO to open a serial monitor to the Arduino which connects to this serial port.
+
+```pio device monitor --baud 115200 --echo```
+
+After running the above command you should see something like the lines copied below displayed on your monitor shell.
+
+pi@germ:~/openag-firmware $ pio device monitor --baud 115200 --echo
+--- Miniterm on /dev/ttyACM0  115200,8,N,1 ---
+--- Quit: Ctrl+C | Menu: Ctrl+T | Help: Ctrl+T followed by Ctrl+H ---
+Open Ag Serial Monitor Starting.
+Serial Monitor Commands
+The serial monitor has a built in suite of test functions. Type the following command in your monitor window to execute these tests:
+
+```(unit_tests)```
+
+After running the above command your monitor window should look something like the screen shot below:
 
 
 
