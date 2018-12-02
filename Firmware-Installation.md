@@ -56,26 +56,27 @@ After running the above command your monitor window should look something like t
 
 ![Unit Test Output](https://github.com/ferguman/openag-firmware/blob/master/docs/unittests.jpeg)
 
+If all the tests pass then you can have some comfort that your version of the Serial Monitor is stable.
+
+Use the help commands to get started.
+
+```(help)```
+
+![Help Output](https://github.com/ferguman/openag-firmware/blob/master/docs/help.jpeg)
+
+```(i2c_help)```
+
+![i2c Help Output](https://github.com/ferguman/openag-firmware/blob/master/docs/i2c.jpeg)
+
+```(openag_help)```
+
+![OpenAg Help Output](https://github.com/ferguman/openag-firmware/blob/master/docs/openaghelp.jpeg)
 
 
-
-
-# Burn the Firmware to your Arduino
-
-    - 
-
-
-
-
-- Burn new firmware that contains the new module file
-   - ```cd ~/openag-firmware```
-   - ``` pio run -t upload```
-
-# Explore and Test
 
 # Next Steps
 
-At this point you have a Food Computer V1 running firmware on the Arduino capable of driving all the actuators and reading all the sensors. The design vision of the Food Computer assumes that you now will install software on the Raspberry PI that will be capable of communicating with the Arduino (via the USB port on the Arduino) and this software will then operate the food computer to allow it to grow plants and communicate with users. 
+At this point you have a grow device running firmware on the Arduino capable of driving all the actuators and reading all the sensors. It is assumed that you will install software on the Raspberry PI that will be capable of communicating with the Arduino (via the USB port on the Arduino) and this software will then operate the grow device to allow it to grow plants and communicate with users. 
 
 The [fopd](https://github.com/ferguman/fopd) code is intended for just such use.
 
