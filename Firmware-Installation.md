@@ -1,8 +1,8 @@
-WARNING - THIS STUFF IS NOT READY YET. DON'T USE!!!! POST A MESSAGE ON THE [OPEN AG FORUM](https://forum.openag.media.mit.edu/) IF YOU HAVE AN INTEREST IN USING THIS STUFF.
-
 # Introduction
 
 Installation procedure for Arduino firmware that is compatible with the [OpenAg Food Computer Version 1](https://wiki.openag.media.mit.edu/food_computer_1), [OpenAg Food Computer Version 2](wiki.openag.media.mit.edu/food_computer_2), or custom devices (C++ skills required).
+
+If you wish to obtain support for this software please fill out the contact form at www.urbanspacefarms.com
 
 # Prerequisite
 
@@ -16,7 +16,14 @@ Install [PlatformIO Core](http://platformio.org/). Refer to the installation ins
 
 ```sudo pip install -U platformio```
 
-# Install Firmware
+# Compile the Firmware
+
+   - ```git clone https://github.com/ferguman/openag-firmware``` - download the firmware
+   - ```vim platformio.ini``` - edit platformio.ini and set the build flag to be one of OA_FC_V1, OA_FC_V2, or don't specify a build flag.  
+       - Use OA_FC_V1 to build firmware for the Food Computer Version 1.
+       - Use OA_FC_V2 to build firmware for the Food Computer Version 2.
+       - Don't use a a build flag if you are building for a custom device.  In this case it is assumed you have created a custom build file.  See the comments in platformio.ini for further details.
+    - ```pio run
 
 - Install the [Arudino Mega 2560 Firmware](https://github.com/ferguman/openag-firmware). Instructions for doing this can be found at [Barebones Mega 2560 Install](http://ferguman.blogspot.com/2018/01/openag-firmware-bare-mega-3560-install.html)
 
