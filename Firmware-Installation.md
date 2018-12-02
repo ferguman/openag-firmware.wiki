@@ -23,13 +23,22 @@ Install [PlatformIO Core](http://platformio.org/). Refer to the installation ins
        - Use OA_FC_V1 to build firmware for the Food Computer Version 1.
        - Use OA_FC_V2 to build firmware for the Food Computer Version 2.
        - Don't use a a build flag if you are building for a custom device.  In this case it is assumed you have created a custom build file.  See the comments in platformio.ini for further details.
-    - ```pio run
+    - ```pio run``` - If all goes well your code will be compiled successfully.  This command does not attempt to write the firmware to your Arduino.
 
-- Install the [Arudino Mega 2560 Firmware](https://github.com/ferguman/openag-firmware). Instructions for doing this can be found at [Barebones Mega 2560 Install](http://ferguman.blogspot.com/2018/01/openag-firmware-bare-mega-3560-install.html)
+# Hook up the Arduino 
+You'll need a USB connector that has a Type-A connector on one end and a Type-B connector on the other end.
 
-- Logon to your Raspberry Pi and update the module file to be the copy that works with the Version 1 Food Computer:
-   - ```cd ~/openag-firmware```
-   - ```cp ./module_files/fcv1_modules.cpp ./src/openag_modules.cpp```
+
+
+
+
+
+# Burn the Firmware to your Arduino
+
+    - 
+
+
+
 
 - Burn new firmware that contains the new module file
    - ```cd ~/openag-firmware```
