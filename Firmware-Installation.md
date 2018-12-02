@@ -70,14 +70,22 @@ Use the help commands to get started.
 
 ```(openag_help)```
 
+Note: The openag commands are intended to be used for debugging, repairing, and snooping on Food Computer V1 and V2 systems.
+
 ![OpenAg Help Output](https://github.com/ferguman/openag-firmware/blob/master/docs/openaghelp.jpeg)
-
-
 
 # Next Steps
 
 At this point you have a grow device running firmware on the Arduino capable of driving all the actuators and reading all the sensors. It is assumed that you will install software on the Raspberry PI that will be capable of communicating with the Arduino (via the USB port on the Arduino) and this software will then operate the grow device to allow it to grow plants and communicate with users. 
 
 The [fopd](https://github.com/ferguman/fopd) code is intended for just such use.
+
+# Serial Monitor Support
+
+The Serial Monitor should be considered an alpha release.  It lacks obvious functionality such as 1-Wire and digital pin control that the typical hardware hacker would naturally want.  Also this type of functionality is really tortuous to implement on RAM poor processors such as the Arduino 2560 so the Serial Monitor performance will be limited.
+
+If you wish to contribute code or provide feedback please post your interest on the Openag Forum. I will keep an eye out and try to contact interested parties, but please be patient, this is a sidelight for me.
+
+You might also want to look at: [How to create custom sensor/actuator drivers for the openag firmware](http://ferguman.blogspot.com/2018/02/change-sensors-or-actuators-used-by.html) 
 
 
