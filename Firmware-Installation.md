@@ -54,6 +54,8 @@ The serial monitor has a built in suite of test functions. Type the following co
 
 After running the above command your monitor window should look something like the screen shot below:
 
+![Unit Test Output](https://github.com/ferguman/openag-firmware/blob/master/docs/unittests.jpeg)
+
 
 
 
