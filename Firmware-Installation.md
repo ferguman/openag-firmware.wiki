@@ -27,7 +27,7 @@ Install [PlatformIO Core](http://platformio.org/). Refer to the installation ins
 
 # Hook up the Arduino 
 You'll need a USB connector that has a Type-A connector on one end and a Type-B connector on the other end.
-
+![USB Connector Picture](https://github.com/ferguman/openag-firmware/blob/master/docs/usb.jpg)
 
 
 
