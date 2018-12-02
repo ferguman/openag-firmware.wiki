@@ -6,13 +6,13 @@ Installation procedure for Arduino firmware that is compatible with the [OpenAg 
 
 # Prerequisite
 
-It is assumed that you have a grow device such as the Food Computer wired as per the [Food Computer V1 Wiring Diagram](https://github.com/OpenAgInitiative/gro-hardware/blob/master/ElectronicsSchematicLarge.pdf).  
+It is assumed that you have a grow device such as the Food Computer wired up and ready to go. For example the Food Computer V1 have hardware assembled as per the [Food Computer V1 Wiring Diagram](https://github.com/OpenAgInitiative/gro-hardware/blob/master/ElectronicsSchematicLarge.pdf).  
 
 # Install PlatformIO
 
 PlatformIO is a software development environment for micro-controllers such as the Arduino Mega 2560.
 
-Install [PlatformIO Core](http://platformio.org/get-started/cli).  Refer to the installation instructions on the PlatformIO website for the details. I used the following command to install PlatformIO Core on my Raspberry Pi:
+Install [PlatformIO Core](http://platformio.org/). Refer to the installation instructions on the PlatformIO website for the details. I used the following command to install PlatformIO Core on my Raspberry Pi:
 
 ```sudo pip install -U platformio```
 
