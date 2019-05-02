@@ -137,15 +137,16 @@ The Module code copied above is a skeleton version.  It doesn't include robust e
 - The update function's purpose is to take a reading from the sensor. This probe has an analog output.  The code reads the analog output (which is a 10 bit ADC reading as an integer), converts it to a voltage value and then applies a linear regression to it.
 - One command is implemented in the "cmd" function: 'read'
 
-## Update the firmware to recognize the new Module
+## Update your configuration file to include the new Module in your firmware builds
+
+See [Firmware-Installation](https://github.com/ferguman/openag-firmware/wiki/Firmware-Installation) and look at the section titled "Prepare a Configuration File".
+
+## Build the Firmware
 - ```cd ~/openag-firmware```
-- ```pio run``` - make sure you can compile the new module code without errors. Do not proceed until pio can compile your code without errors.
-- Follow the guide at [[Change OpenAg Sensors or Actuators|http://ferguman.blogspot.com/2018/02/change-sensors-or-actuators-used-by.html]] to update your firmware to recognize the new Module.
-- ```cd ~openag-firmware```
-- ```pio run```` - make sure you can compile without errors after making your changes to openag_modules.cpp
+- ```pio run``` - make sure you can compile the code without errors. Do not proceed until pio can compile your code without errors.
 
 ## Test the new module using the serial monitor
-- ``` cd ~openag-firmware```
+- ```cd ~openag-firmware```
 - ```pio run -t upload``` - this will burn the compiled code into the Arduino's flash memory.
 - ```pio device monitor --baud 115200 --echo``` - open a serial monitor on your Arduino.
    - (show_mods) - you should see your new sensor in the list. In my case I named it "ph".
