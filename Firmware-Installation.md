@@ -16,14 +16,18 @@ Install [PlatformIO Core](http://platformio.org/). Refer to the installation ins
 
 ```sudo pip install -U platformio```
 
-# Compile the Firmware
+# Install the Open Ag Firmware code
 
    - ```git clone https://github.com/ferguman/openag-firmware``` - download the firmware
-   - ```vim platformio.ini``` - edit platformio.ini and set the build flag to be one of OA_FC_V1, OA_FC_V2, or don't specify a build flag.  
-       - Use OA_FC_V1 to build firmware for the Food Computer Version 1.
-       - Use OA_FC_V2 to build firmware for the Food Computer Version 2.
-       - Don't use a a build flag if you are building for a custom device.  In this case it is assumed you have created a custom build file.  See the comments in platformio.ini for further details.
-    - ```pio run``` - If all goes well your code will be compiled successfully.  This command does not attempt to write the firmware to your Arduino.
+
+# Write your hardware configuration file.
+
+Review the instructions contained in the comments in the platform.ini file.  The software comes with built in hardware configuration files. For custom grow devices you will have to write your own configuration file.  You may find it helpful to start with one of the built in configuration files (e.g. configuration_fcv1.h) and edit it to be suitable for your hardware.
+
+# Compile the Firmware
+
+   - ```vim platformio.ini``` - edit platformio.ini and set the build flag as appropriate. The comments in this file contain instructions on how to set the build flag.
+   - ```pio run``` - If all goes well your code will be compiled successfully.  This command does not attempt to write the firmware to your Arduino.
 
 # Hook up the Arduino 
 You'll need a USB connector that has a Type-A connector on one end and a Type-B connector on the other end.
