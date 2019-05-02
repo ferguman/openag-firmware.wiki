@@ -20,9 +20,9 @@ Install [PlatformIO Core](http://platformio.org/). Refer to the installation ins
 
    - ```git clone https://github.com/ferguman/openag-firmware``` - download the firmware
 
-# Write your hardware configuration file.
+# Prepare a Configuration File
 
-Review the instructions contained in the comments in the platform.ini file.  The software comes with built in hardware configuration files. For custom grow devices you will have to write your own configuration file.  You may find it helpful to start with one of the built in configuration files (e.g. configuration_fcv1.h) and edit it to be suitable for your hardware.
+The configuration file is a *.h file that contains declarations of all the Modules that will be contained in your firmware.  Before you build your firmware you need to prepare this file or decide which of the built in Configuration Files you are going the use. Review the instructions contained in the comments in the platform.ini file.  The software comes with built in hardware configuration files. For custom grow devices you will have to write your own configuration file.  You may find it helpful to start with one of the built in configuration files (e.g. configuration_fcv1.h) and edit it to be suitable for your hardware.
 
 # Compile the Firmware
 
